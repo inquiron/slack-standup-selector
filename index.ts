@@ -9,17 +9,19 @@ const app = new App({
 });
 
 cron.schedule('0 9 * * *', async () => {
-  const usergroup = 'S12345678'; // engineers group ID
+    // todo: get IDs
+  const engineers = 'S12345678'; 
+  const product = 'S12345678'; 
 
   const userRes = await app.client.usergroups.users.list({
-    usergroup
+    engineers, product
   });
 
   const users = userRes.users;
   const randomUser = users[Math.floor(Math.random() * users.length)];
 
   await app.client.chat.postMessage({
-    channel: 'C123456789', // target channel
+    channel: 'C123456789', // todo: get channel
     text: `Today's pick: <@${randomUser}>`
   });
 }, {
